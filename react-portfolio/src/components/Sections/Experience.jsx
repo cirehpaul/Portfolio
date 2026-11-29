@@ -28,6 +28,7 @@ export default function Experience() {
         <div className="space-y-8">
           {experience.map((job, index) => {
             const isExpanded = expandedId === job.id
+            const activityGroups = job.activityGroups ?? [{ title: 'Key Responsibilities', items: job.responsibilities }]
             return (
               <div key={job.id} className="fade-up relative">
                 {/* Timeline dot */}
@@ -41,6 +42,9 @@ export default function Experience() {
                 >
                   {/* Header - always visible */}
                   <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`experience-details-${job.id}`}
                     onClick={() => toggle(job.id)}
                     className="w-full text-left p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-3 group"
                   >
@@ -79,9 +83,8 @@ export default function Experience() {
 
                   {/* Expandable content */}
                   <div
-                    className={`transition-all duration-500 ease-in-out overflow-hidden ${
-                      isExpanded ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
+                    id={`experience-details-${job.id}`}
+                    hidden={!isExpanded}
                   >
                     <div className="px-5 sm:px-6 pb-6 pt-0 border-t border-white/[0.04]">
                       {/* Project */}
@@ -90,30 +93,19 @@ export default function Experience() {
                         <span className="text-sm text-white/70">{job.project}</span>
                       </div>
 
-                      {/* Key Responsibilities */}
-                      <div className="mt-5">
-                        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wider mb-3">Key Responsibilities</h4>
-                        <ul className="space-y-2">
-                          {job.responsibilities.map((item, i) => (
-                            <li key={i} className="flex gap-2.5 text-[0.85rem] text-white/55 leading-relaxed">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent/40 shrink-0" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Activities (only for current role) */}
-                      {job.activities && (
-                        <div className="mt-5">
-                          <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wider mb-3">Incident Management Activities</h4>
-                          <div className="flex flex-wrap gap-1.5">
-                            {job.activities.map((act) => (
-                              <span key={act} className="neutral-badge text-[0.7rem]">{act}</span>
+                      {activityGroups.map(({ title, items }) => (
+                        <div key={title} className="mt-5">
+                          <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wider mb-3">{title}</h4>
+                          <ul className="space-y-2">
+                            {items.map((item) => (
+                              <li key={item} className="flex gap-2.5 text-[0.85rem] text-white/55 leading-relaxed">
+                                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent/40 shrink-0" />
+                                <span>{item}</span>
+                              </li>
                             ))}
-                          </div>
+                          </ul>
                         </div>
-                      )}
+                      ))}
 
                       {/* Tools */}
                       <div className="mt-5">

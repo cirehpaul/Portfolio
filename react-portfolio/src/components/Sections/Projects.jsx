@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
 import content from '../../data/content'
 
+const projectFilters = [
+  ['all', 'All Projects'],
+  ['work', 'Work Projects'],
+  ['part-time', 'Part-Time Projects']
+]
+
 export default function Projects() {
   const { projects } = content
   const [filter, setFilter] = useState('all')
-
-  const featured = projects.filter((p) => p.featured)
-  const others = projects.filter((p) => !p.featured)
-  const displayed = filter === 'featured' ? featured : filter === 'other' ? others : projects
 
   return (
     <section id="projects" className="py-24">
@@ -22,26 +24,33 @@ export default function Projects() {
       </div>
 
       {/* Filter pills */}
-      <div className="mt-8 flex gap-2 fade-up">
-        {['all', 'featured', 'other'].map((f) => (
+      <div className="mt-8 flex flex-wrap gap-2 fade-up" role="group" aria-label="Project filters">
+        {projectFilters.map(([value, label]) => (
           <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`px-4 py-2 text-xs font-medium rounded-full transition-all duration-300 capitalize ${
-              filter === f
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+            className={`px-4 py-2 text-xs font-medium rounded-full transition-all duration-300 ${
+              filter === value
                 ? 'bg-accent/10 border border-accent/20 text-accent'
                 : 'bg-white/[0.03] border border-white/[0.06] text-white/50 hover:text-white/70 hover:bg-white/[0.05]'
             }`}
           >
-            {f === 'all' ? 'All Projects' : f === 'featured' ? 'Featured' : 'More Projects'}
+            {label}
           </button>
         ))}
       </div>
 
       {/* Project grid */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {displayed.map((project, index) => (
-          <div key={project.id} className="fade-up" style={{ transitionDelay: `${index * 60}ms` }}>
+        {projects.map((project, index) => (
+          <div
+            key={project.id}
+            hidden={filter !== 'all' && project.category !== filter}
+            className="fade-up"
+            style={{ transitionDelay: `${index * 60}ms` }}
+          >
             <div className="glass-card h-full flex flex-col group hover:border-accent/15 transition-all duration-500">
               {/* Project header */}
               <div className="p-5 sm:p-6 flex-1 flex flex-col">
@@ -49,8 +58,10 @@ export default function Projects() {
                   <span className="text-xs font-semibold text-accent bg-accent/[0.08] border border-accent/15 rounded-full px-2.5 py-0.5">
                     {String(project.id).padStart(2, '0')}
                   </span>
-                  {project.featured && (
-                    <span className="text-[0.65rem] font-medium text-white/30 uppercase tracking-widest">Featured</span>
+                  {project.employer && (
+                    <span className="text-right text-[0.65rem] font-medium text-white/60">
+                      Working Project · {project.employer}
+                    </span>
                   )}
                 </div>
 
@@ -61,7 +72,7 @@ export default function Projects() {
                   {project.subtitle}
                 </p>
 
-                <p className="mt-3 text-[0.85rem] text-white/45 leading-relaxed flex-1">
+                <p className="mt-3 text-[0.85rem] text-white/65 leading-relaxed flex-1">
                   {project.description}
                 </p>
 

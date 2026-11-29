@@ -3,7 +3,7 @@ const content = {
     name: 'Cire Paul Cruz',
     fullName: 'Cire Paul Bernardo Cruz',
     title: 'Application Support Analyst | Data & Technology Professional',
-    intro: 'Building reliable technical solutions through application support, data management, SQL, API integration, and modern software development.',
+    intro: 'I troubleshoot application issues, validate data with SQL, integrate APIs, and build reporting dashboards, web apps, and Android apps.',
     location: 'Sta. Rosa City, Laguna',
     resume: 'https://drive.google.com/file/d/1oWffMAhm6RcdZF6djC0RMrbsEFx7NuAF/view?usp=drive_link',
     email: 'mailto:cirepaulcruz21@gmail.com',
@@ -15,16 +15,17 @@ const content = {
   nav: ['Home', 'About', 'Experience', 'Projects', 'Skills', 'Certifications', 'Contact'],
 
   about: {
-    summary: 'Detail-oriented IT professional with experience in Service Desk Support, Android development, SQL database management, and application support. Skilled in incident management, technical troubleshooting, API validation, SQL query execution, Oracle database management, and mobile application development using Kotlin and Jetpack Compose. Experienced in integrating REST APIs and AI technologies, including OpenAI and Google Gemini APIs. Strong analytical, problem-solving, and communication skills with a commitment to delivering reliable technical solutions in fast-paced environments.',
+    summary: 'I’m an Application Support Analyst and Developer at Equitable Computer Services Inc. I troubleshoot application issues, validate data, and build internal tools such as CORE and the Support Productivity Dashboard for SLA, ticket aging, and end-of-day reporting. My recent part-time work includes Lucid System, a point-of-sale and business operations platform, and its Ticketing Web App for event bookings, reservation lookups, and guest passes.',
     highlights: [
       'Application Support',
-      'Service Desk Operations',
-      'Incident Management',
-      'SQL & Database Management',
-      'Data Validation',
-      'API Testing',
-      'Android Development',
-      'AI Integration'
+      'Incident & Service Request Management',
+      'SLA & Ticket Aging Reporting',
+      'Dashboard Development',
+      'ServiceDesk Plus Integration',
+      'SQL & API Validation',
+      'Internal Web App Development',
+      'Point-of-Sale Systems',
+      'Event Ticketing & Reservations'
     ]
   },
 
@@ -33,39 +34,45 @@ const content = {
       id: 1,
       current: true,
       type: 'Full-Time',
-      title: 'Application Support Analyst I',
+      title: 'Developer | Application Support Analyst I',
       company: 'Equitable Computer Services Inc.',
       location: 'Binondo, Metro Manila, Philippines',
       period: 'January 2026 – Present',
-      project: 'IT Service Management, Incident Management, Application Support, and Data Validation',
-      responsibilities: [
-        'Provided first-level technical support by handling incidents, service requests, and user inquiries through ticketing systems while ensuring timely resolution and customer satisfaction.',
-        'Managed and monitored incidents throughout their lifecycle, ensuring proper categorization, prioritization, assignment, documentation, and timely follow-up.',
-        'Monitored ticket aging and SLA compliance, identifying overdue and approaching-SLA incidents and coordinating with assigned teams for timely action.',
-        'Created and maintained incident management reports to track ticket volume, aging tickets, SLA performance, open incidents, and resolution progress.',
-        'Conducted regular follow-ups with technicians and support teams regarding pending, aging, and escalated tickets to help prevent SLA breaches.',
-        'Validated application data using Postman and Oracle databases to maintain data accuracy and integrity.',
-        'Executed SQL scripts, including INSERT, UPDATE, and DELETE, to resolve production and testing data issues.',
-        'Diagnosed and investigated application errors, user access issues, account-related concerns, and other technical incidents.',
-        'Collaborated with cross-functional teams to investigate, escalate, and resolve application and infrastructure-related issues.',
-        'Provided timely updates to clients, users, and internal stakeholders throughout the incident resolution process.',
-        'Assisted in system testing, data validation, and issue verification to ensure application reliability and data integrity.',
-        'Maintained accurate incident documentation, resolution details, and ticket records in accordance with IT Service Management and SLA processes.'
+      project: 'IT Service Management, Incident Management, Data Validation, and Internal Systems Development',
+      activityGroups: [
+        {
+          title: 'Developer Activities',
+          items: [
+            'Build weekly SLA, ticket aging, and monthly incident reports in CORE using ServiceDesk Plus exports.',
+            'Link CORE request IDs to ServiceDesk Plus and maintain report archives, published dashboards, and Excel exports.',
+            'Develop the Support Productivity Dashboard for end-of-day ticket reporting, SLA outcomes, and technician activity tracking.',
+            'Prepare releases for user acceptance testing (UAT) and verify SLA calculations, report totals, exports, and role-based workflows.'
+          ]
+        },
+        {
+          title: 'Incident Management Activities',
+          items: [
+            'Categorize, prioritize, assign, and document incidents and service requests in ServiceDesk Plus from intake to closure.',
+            'Monitor open and pending tickets, track ticket aging, and flag upcoming or missed first-response and resolution SLA deadlines.',
+            'Follow up with technicians, coordinate escalations with application and infrastructure teams, and update users, clients, and stakeholders.',
+            'Report on ticket volumes, SLA compliance, resolution progress, and technician activity. Record resolution details in the ticket history.'
+          ]
+        },
+        {
+          title: 'App Support Activities',
+          items: [
+            'Provide first-level support for application errors, user inquiries, and account or access issues.',
+            'Validate application and API data with Postman and Oracle Database.',
+            'Run SQL INSERT, UPDATE, and DELETE scripts to correct data issues in production and test environments.',
+            'Support system testing, reproduce reported issues, and verify application fixes and data accuracy.'
+          ]
+        }
       ],
-      activities: [
-        'Incident Monitoring & Tracking',
-        'Ticket Aging Monitoring',
-        'SLA Monitoring & Compliance',
-        'Incident Follow-ups',
-        'Escalation Management',
-        'Incident Reporting',
-        'Open/Pending Ticket Monitoring',
-        'Technician Performance Tracking',
-        'Ticket Categorization & Prioritization',
-        'Incident Documentation',
-        'Service Desk Plus Reporting'
-      ],
-      tools: ['SQL', 'T-SQL', 'Microsoft SQL Server', 'MySQL Workbench', 'phpMyAdmin', 'Oracle Database', 'Postman', 'ServiceDesk Plus', 'Jira', 'Microsoft Excel', 'Power BI', 'Zoho Zia AI']
+      tools: [
+        'SQL', 'T-SQL', 'Microsoft SQL Server', 'MySQL Workbench', 'phpMyAdmin', 'Oracle Database',
+        'Postman', 'ServiceDesk Plus', 'Jira', 'Microsoft Excel', 'Power BI', 'Zoho Zia AI',
+        'Next.js', 'TypeScript', 'MariaDB', 'SQLite'
+      ]
     },
     {
       id: 2,
@@ -113,70 +120,116 @@ const content = {
   projects: [
     {
       id: 1,
+      title: 'CORE',
+      category: 'work',
+      subtitle: 'Centralized Overview and Reporting Engine',
+      role: 'Developer',
+      employer: 'EQUICOM',
+      description: 'Developed an internal platform that turns ServiceDesk Plus exports into weekly SLA, ticket aging, and monthly incident reports. Added direct links to service requests, Excel exports, Power BI dashboards, and workflows for archiving and publishing reports.',
+      tech: ['Next.js', 'TypeScript', 'MariaDB', 'ServiceDesk Plus', 'Excel', 'Power BI'],
+      liveUrl: null,
+      githubUrl: null
+    },
+    {
+      id: 2,
+      title: 'Support Productivity Dashboard',
+      category: 'work',
+      subtitle: 'Internal Ticket and Technician EOD Reporting',
+      role: 'Developer',
+      employer: 'EQUICOM',
+      description: 'Built end-of-day reporting tools that turn Excel ticket exports into dashboards for incident and service request totals, first-response and resolution SLA results, and trends by support group. Added technician activity tracking and role-based report publishing.',
+      tech: ['Next.js', 'TypeScript', 'SQLite', 'Excel'],
+      liveUrl: null,
+      githubUrl: null
+    },
+    {
+      id: 3,
+      title: 'Lucid System',
+      category: 'part-time',
+      subtitle: 'Point of Sale and Business Operations',
+      role: 'Developer',
+      description: 'Developed a web application for point-of-sale checkout, reservations, inventory, and accounting. Staff use it to record sales and other transactions, track stock, reconcile cash, and review financial reports.',
+      tech: ['React.js', 'Vite', 'Supabase', 'PostgreSQL'],
+      liveUrl: 'https://lucid-tyg.vercel.app/',
+      githubUrl: null
+    },
+    {
+      id: 4,
+      title: 'Ticketing Web App',
+      category: 'part-time',
+      subtitle: 'Lucid Event Ticketing and Reservations',
+      role: 'Developer',
+      description: 'Built the public ticketing interface for Lucid System. Guests can browse ticket options, submit event bookings, check reservation status, and access their guest passes once approved.',
+      tech: ['React.js', 'Vite', 'Supabase', 'PostgreSQL'],
+      liveUrl: 'https://lucid-tyg.vercel.app/lucid-ticketing',
+      githubUrl: null
+    },
+    {
+      id: 5,
       title: 'Android Point of Sale Application',
+      category: 'part-time',
       subtitle: 'POS System for Small Business',
       role: 'Android Developer',
       description: 'Developed an Android-based Point of Sale (POS) application by integrating a web-based POS system into an Android APK, providing small businesses with a convenient solution for managing sales, inventory, and products.',
       tech: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Antigravity', 'Neon PostgreSQL', 'Vercel'],
       liveUrl: 'https://foodpos-system.vercel.app/',
-      githubUrl: null,
-      featured: true
+      githubUrl: null
     },
     {
-      id: 2,
+      id: 6,
       title: 'Timeless Selection',
+      category: 'part-time',
       subtitle: 'Clothing E-Commerce Website',
       role: 'Web Developer',
       description: 'Developed a responsive clothing e-commerce website that showcases fashion products through a modern and intuitive shopping experience with product collections and seamless navigation.',
       tech: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Vercel'],
       liveUrl: 'https://timeless-selection.vercel.app/',
-      githubUrl: null,
-      featured: true
+      githubUrl: null
     },
     {
-      id: 3,
+      id: 7,
       title: 'Precision Wellness App',
+      category: 'part-time',
       subtitle: 'Capstone — Android Mobile Application',
       role: 'Lead Android Developer',
       description: 'Developed an offline Android mobile application that leverages data analytics to generate personalized nutrition and fitness recommendations. Ensures privacy, reliability, and accessibility without internet.',
       tech: ['Kotlin', 'Jetpack Compose', 'Room Database', 'SQLite', 'Hilt', 'MVVM'],
       liveUrl: null,
       githubUrl: null,
-      featured: true,
       images: ['/Portfolio/img/F.jpg', '/Portfolio/img/L.jpg', '/Portfolio/img/d.jpg', '/Portfolio/img/m1.jpg']
     },
     {
-      id: 4,
+      id: 8,
       title: 'React Blog Website',
+      category: 'part-time',
       subtitle: 'Web Application (Vite)',
       role: 'Lead Developer',
       description: 'Developed a responsive blog application using React and Vite with authentication and database integration through Supabase.',
       tech: ['React', 'Vite', 'TypeScript', 'Node.js', 'Supabase', 'Postman', 'Vercel'],
       liveUrl: null,
-      githubUrl: null,
-      featured: false
+      githubUrl: null
     },
     {
-      id: 5,
+      id: 9,
       title: 'Custom Delivery App',
+      category: 'part-time',
       subtitle: 'Android Mobile Application',
       role: 'Lead Android Developer',
       description: 'Developed an offline delivery management application with user-friendly interfaces, Room Database integration, and optimized delivery workflow.',
       tech: ['Kotlin', 'Android Studio', 'XML', 'Room Database', 'Hilt', 'MVVM'],
       liveUrl: null,
-      githubUrl: null,
-      featured: false
+      githubUrl: null
     },
     {
-      id: 6,
+      id: 10,
       title: 'Cognitive Development Game',
+      category: 'part-time',
       subtitle: 'Web Game Application',
       role: 'Lead Developer',
       description: 'Developed a web-based educational game for a university client with interactive gameplay, progress tracking, and responsive frontend.',
       tech: ['PHP', 'HTML', 'CSS', 'JavaScript'],
       liveUrl: null,
-      githubUrl: null,
-      featured: false
+      githubUrl: null
     }
   ],
 
@@ -185,7 +238,7 @@ const content = {
       {
         name: 'Programming',
         icon: '{ }',
-        items: ['Java', 'Kotlin', 'Python', 'JavaScript', 'PHP', 'C/C++', 'C#']
+        items: ['Java', 'Kotlin', 'Python', 'JavaScript', 'TypeScript', 'PHP', 'C/C++', 'C#']
       },
       {
         name: 'Mobile Development',
@@ -195,17 +248,17 @@ const content = {
       {
         name: 'Web Development',
         icon: '🌐',
-        items: ['HTML5', 'CSS3', 'React', 'Node.js', '.NET']
+        items: ['HTML5', 'CSS3', 'React', 'Next.js', 'Node.js', '.NET']
       },
       {
         name: 'Database & Data',
         icon: '🗄️',
-        items: ['SQL', 'Microsoft SQL Server', 'MySQL', 'Oracle', 'ETL', 'SSIS', 'Database Design']
+        items: ['SQL', 'Microsoft SQL Server', 'MySQL', 'MariaDB', 'Oracle', 'SQLite', 'ETL', 'SSIS', 'Database Design']
       },
       {
         name: 'IT Support & ITSM',
         icon: '🛠️',
-        items: ['Technical Support', 'Incident Management', 'Service Desk', 'ITSM', 'Jira', 'SLA Management', 'Application Support']
+        items: ['Technical Support', 'Incident Management', 'Service Desk', 'ServiceDesk Plus', 'ITSM', 'Jira', 'SLA Management', 'Application Support']
       },
       {
         name: 'API & Integration',
@@ -215,7 +268,7 @@ const content = {
       {
         name: 'AI',
         icon: '🤖',
-        items: ['OpenAI API', 'Google Gemini API', 'AI Integration']
+        items: ['OpenAI API', 'Google Gemini API', 'AI Integration', 'Codex', 'Claude']
       },
       {
         name: 'Tools',
@@ -227,9 +280,11 @@ const content = {
       'Technical Support & Application Support',
       'Incident & Service Request Management',
       'Service Desk Operations (ITSM)',
+      'SLA & End-of-Day Reporting',
       'Technical Troubleshooting & Root Cause Analysis',
       'SQL Query Optimization & Database Management',
       'Data Validation & Data Integrity',
+      'Dashboard Development & Data Visualization',
       'REST API Integration & API Testing',
       'Mobile Application Development',
       'AI Integration (OpenAI & Google Gemini)',
@@ -238,6 +293,7 @@ const content = {
       'Cross-Functional Team Collaboration',
       'Technical Documentation',
       'Agile Development Practices',
+      'User Acceptance Testing (UAT) & Release Support',
       'Communication & Stakeholder Management',
       'Time Management & Task Prioritization',
       'Adaptability & Continuous Learning',
@@ -327,7 +383,7 @@ const content = {
 
   contact: {
     email: 'cirepaulcruz21@gmail.com',
-    phone: '0994-3598-620',
+    phone: '09074412687',
     linkedin: 'linkedin.com/in/cirepaulcruz',
     linkedinUrl: 'https://linkedin.com/in/cirepaulcruz',
     github: 'cirehpaul',

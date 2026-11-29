@@ -44,6 +44,11 @@ body {
   color: #fff;
 }
 
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* ─────────────────────────────────────────────── */
 /*  Glass Card                                     */
 /* ─────────────────────────────────────────────── */
@@ -62,7 +67,7 @@ body {
 
 .glass-card:hover {
   border-color: var(--border-hover);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(34, 197, 94, 0.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
 /* ─────────────────────────────────────────────── */
@@ -375,4 +380,10 @@ body {
   color: var(--accent);
   animation: blink-cursor 1s step-end infinite;
   margin-left: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up, .fade-up.visible { opacity: 1; transform: none; transition: none; }
+  .pulse-dot, .typing-cursor::after { animation: none; }
 }

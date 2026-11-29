@@ -25,6 +25,8 @@ export default function Certifications() {
         {years.map((year) => (
           <button
             key={year}
+            type="button"
+            aria-pressed={activeYear === year}
             onClick={() => setActiveYear(year)}
             className={`px-4 py-2 text-xs font-medium rounded-full transition-all duration-300 ${
               activeYear === year
@@ -41,12 +43,11 @@ export default function Certifications() {
       </div>
 
       {/* Certification list */}
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 fade-up">
         {activeCerts.map((cert, idx) => (
           <div
             key={`${activeYear}-${idx}`}
-            className="fade-up glass-card p-4 sm:p-5 group hover:border-accent/15 transition-all duration-400"
-            style={{ transitionDelay: `${idx * 40}ms` }}
+            className="glass-card p-4 sm:p-5 group hover:border-accent/15 transition-all duration-400"
           >
             <div className="flex items-start gap-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/[0.06] border border-accent/10 text-accent text-[0.65rem] font-bold shrink-0 mt-0.5 group-hover:bg-accent/10 transition-colors duration-300">

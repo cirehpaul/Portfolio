@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import content from '../../data/content'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('Home')
+  const menuButton = useRef(null)
   const { nav } = content
 
   useEffect(() => {
@@ -24,12 +25,19 @@ export default function Navbar() {
         }
       }
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [nav])
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false)
+          menuButton.current?.focus()
+        }
+      }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-surface/90 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_1px_20px_rgba(0,0,0,0.3)]'
@@ -39,14 +47,12 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8 py-4">
         {/* Logo */}
         <a href="#home" className="group flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 border border-accent/20 text-accent font-bold text-sm transition-all duration-300 group-hover:bg-accent/20 group-hover:shadow-[0_0_12px_rgba(34,197,94,0.2)]">
-            CP
-          </span>
-          <span className="text-sm font-semibold tracking-wide text-white/90">Cire Paul</span>
+          <img src={`${import.meta.env.BASE_URL}img/cire-monogram.png`} width="36" height="36" alt="" className="shrink-0" />
+          <span className="text-sm font-semibold tracking-wide text-white/90 transition-colors group-hover:text-white">Cire Paul</span>
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:block">
+        <nav className="hidden md:block" aria-label="Main navigation">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item}>
@@ -79,10 +85,13 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          ref={menuButton}
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-white transition hover:bg-white/[0.06] md:hidden"
           aria-label="Toggle navigation"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           <div className="flex flex-col gap-1.5 items-center justify-center w-5">
             <span className={`block h-[1.5px] w-5 bg-current transition-all duration-300 origin-center ${open ? 'rotate-45 translate-y-[4.5px]' : ''}`} />
@@ -93,11 +102,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile nav */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          open ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
+      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto md:hidden">
         <div className="border-t border-white/[0.06] bg-surface/95 backdrop-blur-xl px-5 py-4">
           <ul className="space-y-1">
             {nav.map((item) => (
@@ -127,7 +132,7 @@ export default function Navbar() {
             </a>
           </div>
         </div>
-      </div>
+      </nav>
     </header>
   )
 }

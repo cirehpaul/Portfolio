@@ -3,10 +3,9 @@ import { motion } from 'framer-motion'
 import content from '../../data/content'
 
 const roles = [
-  'Application Support Analyst',
+  'IT Developer',
+  'App Support Analyst',
   'Android Developer',
-  'Data Management Professional',
-  'SQL & API Integration Specialist',
 ]
 
 function TypingText() {
@@ -42,7 +41,7 @@ function TypingText() {
 
 const stats = [
   { value: '1+', label: 'Year Experience', icon: '📊' },
-  { value: '6', label: 'Projects Built', icon: '🚀' },
+  { value: String(content.projects.length), label: 'Projects Built', icon: '🚀' },
   { value: '28+', label: 'Certifications', icon: '🏆' },
   { value: '15+', label: 'Technologies', icon: '⚡' },
 ]
@@ -143,7 +142,7 @@ export default function Hero() {
             </div>
 
             {/* Intro */}
-            <p className="max-w-lg text-[0.9rem] leading-[1.75] text-white/40">
+            <p className="max-w-lg text-[0.9rem] leading-[1.75] text-white/60">
               {hero.intro}
             </p>
 
